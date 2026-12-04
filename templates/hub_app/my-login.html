@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSC 226 Course Hub - Login</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="hub-title">CSC 226 Course Hub</div>
+    </header>
+
+    <main class="auth-container">
+        <section class="auth-header">
+            <h1>Access &ldquo;CSC 226 Course Hub&rdquo;</h1>
+            <p>Login to your student account or register as a new student to continue.</p>
+        </section>
+
+        <section class="auth-cards">
+            <div class="auth-card">
+                <h2>User Login</h2>
+                <form method="POST" action="{% url 'my-login' %}">
+                    {% csrf_token %}
+                    {{ loginform.as_p }}
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+            </div>
+
+            <div class="auth-card">
+                <h2>New Student Registration</h2>
+                <form method="POST" action="{% url 'register' %}">
+                    {% csrf_token %}
+                    {{ registerform.as_p }}
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
+

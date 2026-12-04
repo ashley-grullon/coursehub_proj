@@ -1,0 +1,106 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f2f5;
+    color: #1a202c;
+}
+
+/* Top Navy Header */
+.navbar {
+    background-color: #102542;
+    color: #ffffff;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hub-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+/* Page 0: Login & Registration Layout */
+.auth-container {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.auth-header h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    color: #102542;
+}
+
+.auth-header p {
+    color: #4a5568;
+}
+
+.auth-cards {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+.auth-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e0;
+    padding: 28px;
+    flex: 1;
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #102542;
+}
+
+.auth-card form p {
+    margin-bottom: 14px;
+}
+
+.auth-card label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #a0aec0;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: #102542;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.btn-primary:hover {
+    background-color: #1b3b6f;
+}
+
+@media (max-width: 768px) {
+    .auth-cards {
+        flex-direction: column;
+    }
+}
+

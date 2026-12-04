@@ -1,0 +1,10 @@
+.venv/
+hub_env/
+__pycache__/
+*.pyc
+.DS_Store
+db.sqlite3
+db.sqlite3-journal
+media/
+.env
+*.zip
