@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSC 226 Course Hub</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/ashley.css' %}">
+</head>
+<body>
+
+    <h1>CSC 226 Course Hub</h1>
+
+    <p>Welcome, {{ request.user.username }}!</p>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a> |
+        <a href="{% url 'topics' %}">Class Topics</a> |
+        <a href="{% url 'examples' %}">Class Examples</a> |
+        <a href="{% url 'repositories' %}">File Repositories</a> |
+        <a href="{% url 'assignments' %}">Assignments</a>
+    </nav>
+
+    <h2>My Class Progress</h2>
+    <progress value="0" max="14"></progress>
+    <p>0 out of 14 weeks uploaded</p>
+
+    <h2>What We Learned</h2>
+    <ul>
+        <li>HTML: Adds content to a webpage.</li>
+        <li>CSS: Styles a webpage.</li>
+        <li>JavaScript: Makes a webpage interactive.</li>
+        <li>GitHub: Helps us save and share code.</li>
+        <li>Python: Runs our calculations and other logic.</li>
+        <li>SQL: Gets and changes data in a database.</li>
+        <li>Django: Helps us build websites using Python.</li>
+        <li>Flask: Another tool for building Python websites.</li>
+    </ul>
+
+    <h2>Staten Island Weather</h2>
+    <p>Weather will go here.</p>
+
+    <h2>My Grade</h2>
+    <p>Grade calculation will go here.</p>
+
+</body>
+</html>
