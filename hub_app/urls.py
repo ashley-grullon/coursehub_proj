@@ -24,7 +24,7 @@ urlpatterns = [
     path('folder/<int:folder_id>', views.folder_detail, name="folder_detail"),
 
     # Page5: Assignments & Weighted Grade Calculator
-    path('assignments', views.assignments_page, name="assignments"),
+    path('assignments', ashley_views.assignments_page, name="assignments"),
 ]
 
 

@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import FileResponse
 from django.contrib.auth.decorators import login_required
 from .ashley_forms import WeeklyTopicForm
-from .models import WeeklyTopic
+from .models import WeeklyTopic, GradeEntry
 
 
 @login_required(login_url="my-login")
@@ -24,7 +24,7 @@ def topics_page(request):
             if already_uploaded:
                 form.add_error(
                     "week_number",
-                    "You Already uploaded slides for this week."
+                    "You already uploaded slides for this week."
                 )
             else:
                 topic.save()
@@ -38,6 +38,8 @@ def topics_page(request):
         "form": form,
         "topics": topics
     })
+
+
 @login_required(login_url="my-login")
 def topic_detail(request, week_num):
     topic = get_object_or_404(
@@ -50,12 +52,102 @@ def topic_detail(request, week_num):
         topic.pdf_file.open("rb"),
         content_type="application/pdf"
     )
+
+
 @login_required(login_url="my-login")
 def home_page(request):
     uploaded_weeks = WeeklyTopic.objects.filter(
         user=request.user
     ).values("week_number").distinct().count()
 
+    overall_grade = calculate_grade(request.user)
+
     return render(request, "hub_app/index.html", {
-        "uploaded_weeks": uploaded_weeks
+        "uploaded_weeks": uploaded_weeks,
+        "overall_grade": overall_grade
     })
+
+
+@login_required(login_url="my-login")
+def assignments_page(request):
+    error = ""
+
+    if request.method == "POST":
+        title = request.POST.get("title", "").strip()
+        category = request.POST.get("category", "")
+
+        categories = [
+            "Attendance",
+            "Homework",
+            "Midterm Exam",
+            "Final Project"
+        ]
+
+        try:
+            score = float(request.POST.get("score", ""))
+            maximum = float(request.POST.get("maximum", ""))
+        except (ValueError, TypeError):
+            error = "Please enter valid numbers."
+        else:
+            if title == "" or len(title) > 200:
+                error = "Enter a title with 1 to 200 characters."
+            elif category not in categories:
+                error = "Choose a valid category."
+            elif not (0 < maximum < float("inf")):
+                error = "Maximum points must be a positive, finite number."
+            elif not (0 <= score <= maximum):
+                error = "The score must be between zero and maximum points."
+            else:
+                GradeEntry.objects.create(
+                    user=request.user,
+                    title=title,
+                    category=category,
+                    score_earned=score,
+                    max_points=maximum
+                )
+                return redirect("assignments")
+
+    grades = GradeEntry.objects.filter(user=request.user)
+    overall_grade = calculate_grade(request.user)
+
+    return render(request, "hub_app/assignments.html", {
+        "error": error,
+        "grades": grades,
+        "overall_grade": overall_grade
+    })
+
+
+
+def calculate_grade(user):
+    weights = {
+        "Attendance": 10,
+        "Homework": 20,
+        "Midterm Exam": 20,
+        "Final Project": 50
+    }
+
+    weighted_total = 0
+    included_weight = 0
+
+    for category in weights:
+        grades = GradeEntry.objects.filter(
+            user=user,
+            category=category
+        )
+
+        earned = 0
+        possible = 0
+
+        for grade in grades:
+            earned = earned + grade.score_earned
+            possible = possible + grade.max_points
+
+        if possible > 0:
+            percentage = earned / possible * 100
+            weighted_total = weighted_total + percentage * weights[category]
+            included_weight = included_weight + weights[category]
+
+    if included_weight == 0:
+        return None
+
+    return round(weighted_total / included_weight, 2)

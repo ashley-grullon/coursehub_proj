@@ -38,8 +38,16 @@
     <h2>Staten Island Weather</h2>
     <p>Weather will go here.</p>
 
-    <h2>My Grade</h2>
-    <p>Grade calculation will go here.</p>
+<h2>My Current Weighted Grade</h2>
+
+{% if overall_grade != None %}
+    <p>{{ overall_grade }}%</p>
+{% else %}
+    <p>No grades entered yet.</p>
+{% endif %}
+
+<p>Only categories with saved grades are included.</p>
+<a href="{% url 'assignments' %}">Manage My Grades</a>
 
 </body>
 </html>
