@@ -1,3 +1,5 @@
+import requests
+import json
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import FileResponse
 from django.contrib.auth.decorators import login_required
@@ -62,9 +64,25 @@ def home_page(request):
 
     overall_grade = calculate_grade(request.user)
 
+    weather = "Weather is unavailable right now."
+
+    url = "https://api.open-meteo.com/v1/forecast?latitude=40.58&longitude=-74.15&current=temperature_2m&temperature_unit=fahrenheit"
+
+    try:
+        response = requests.get(url, timeout=5)
+
+        if response.status_code == 200:
+            data = json.loads(response.text)
+            temperature = data["current"]["temperature_2m"]
+            weather = str(temperature) + " °F"
+
+    except (requests.RequestException, ValueError, KeyError):
+        weather = "Weather is unavailable right now."
+
     return render(request, "hub_app/index.html", {
         "uploaded_weeks": uploaded_weeks,
-        "overall_grade": overall_grade
+        "overall_grade": overall_grade,
+        "weather": weather
     })
 
 

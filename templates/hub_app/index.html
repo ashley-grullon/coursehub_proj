@@ -24,19 +24,61 @@
     <p>{{ uploaded_weeks }} out of 14 weeks uploaded</p>
 
     <h2>What We Learned</h2>
-    <ul>
-        <li>HTML: Adds content to a webpage.</li>
-        <li>CSS: Styles a webpage.</li>
-        <li>JavaScript: Makes a webpage interactive.</li>
-        <li>GitHub: Helps us save and share code.</li>
-        <li>Python: Runs our calculations and other logic.</li>
-        <li>SQL: Gets and changes data in a database.</li>
-        <li>Django: Helps us build websites using Python.</li>
-        <li>Flask: Another tool for building Python websites.</li>
-    </ul>
+    <div class="tech-grid">
+
+    <div class="tech-card">
+        <img src="{% static 'images/html.png' %}" alt="HTML5 logo" width="80">
+        <h3><a href="https://developer.mozilla.org/en-US/docs/Web/HTML">HTML</a></h3>
+        <p>Creates the content and structure of a webpage.</p>
+    </div>
+
+    <div class="tech-card">
+        <img src="{% static 'images/css.svg' %}" alt="CSS logo" width="80">
+        <h3><a href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS</a></h3>
+        <p>Controls colors, spacing, and page layout.</p>
+    </div>
+
+    <div class="tech-card">
+        <img src="{% static 'images/javascript.svg' %}" alt="JavaScript logo" width="80">
+        <h3><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">JavaScript</a></h3>
+        <p>Adds interactive behavior to a webpage.</p>
+    </div>
+
+    <div class="tech-card">
+        <img src="{% static 'images/github.png' %}" alt="GitHub logo" width="80">
+        <h3><a href="https://docs.github.com/">GitHub</a></h3>
+        <p>Stores code and helps people work together.</p>
+    </div>
+
+    <div class="tech-card">
+        <img src="{% static 'images/python.png' %}" alt="Python logo" width="80">
+        <h3><a href="https://docs.python.org/3/">Python</a></h3>
+        <p>Runs calculations and other application logic.</p>
+    </div>
+
+    <div class="tech-card">
+        <img src="{% static 'images/mysql.svg' %}" alt="MySQL logo" width="80">
+        <h3><a href="https://dev.mysql.com/doc/">SQL</a></h3>
+        <p>Retrieves and changes information in a database.</p>
+    </div>
+
+    <div class="tech-card">
+        <img src="{% static 'images/django.png' %}" alt="Django logo" width="80">
+        <h3><a href="https://docs.djangoproject.com/">Django</a></h3>
+        <p>Connects Python, webpages, and a database.</p>
+    </div>
+
+    <div class="tech-card">
+        <img src="{% static 'images/flask.svg' %}" alt="Flask logo" width="80">
+        <h3><a href="https://flask.palletsprojects.com/">Flask</a></h3>
+        <p>A lightweight framework for Python websites.</p>
+    </div>
+
+</div>
 
     <h2>Staten Island Weather</h2>
-    <p>Weather will go here.</p>
+    <p>{{ weather }}</p>
+<p>Weather data from <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
 
 <h2>My Current Weighted Grade</h2>
 
