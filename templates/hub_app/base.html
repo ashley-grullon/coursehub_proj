@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSC 226 Course Hub</title>
+    <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="hub-title">CSC 226 Course Hub</div>
+
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'topics' %}">Class Topics</a>
+            <a href="{% url 'examples' %}">Class Examples</a>
+            <a href="{% url 'repositories' %}">File Repositories</a>
+            <a href="{% url 'assignments' %}">Assignments</a>
+        </nav>
+
+        <div class="user-badge">
+            Welcome, <strong>{{ request.user.username }}</strong> (<a href="{% url 'user-logout' %}">Logout</a>)
+        </div>
+    </header>
+
+    <main class="page-container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
