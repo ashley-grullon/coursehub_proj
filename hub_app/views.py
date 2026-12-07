@@ -1,13 +1,15 @@
-from django.shortcuts import render, redirect  # Renders HTML templates and redirects routes (replaces Flask's render_template and redirect)
-from django.contrib.auth.models import auth  # session login/logout manager (replaces Flask's session['loggedin'] dictionary)
-from django.contrib.auth import authenticate  # Verifies username + hashed password (replaces Flask's check_password_hash)
-from django.contrib.auth.decorators import login_required  # Blocks unauthenticated visitors (replaces @login_required decorator)
-from django.contrib import messages  # alert banner system (replaces Flask's flash() and get_flashed_messages)
+from django.shortcuts import render, redirect, get_object_or_404  # Renders HTML templates and redirects routes 
+from django.contrib.auth.models import auth  # session login/logout manager 
+from django.contrib.auth import authenticate  # Verifies username + hashed password 
+from django.contrib.auth.decorators import login_required  # Blocks unauthenticated visitors 
+from django.contrib import messages  # alert banner system 
 from .forms import CreateUserForm, LoginForm  # Imports validation forms from forms.py
+from .models import Folder, CodeFile
+
 
 
 # Page 0: Registration, Login, Logout & Profile
-def register(request):  # Does New Student Registration form submission (replaces Flask's @app.route('/register')
+def register(request):  # Does New Student Registration form submission 
     if request.method == "POST":  # Checks if the registration form was submitted via POST
         form = CreateUserForm(request.POST)  # connects username, email, and password to CreateUserForm
         if form.is_valid():  #  Runs all validation for (3-20 alphanumeric username, unique email, 8+ password)
@@ -21,7 +23,7 @@ def register(request):  # Does New Student Registration form submission (replace
     return redirect("my-login")  # Keeps everything on a single side-by-side my-login.html page
 
 
-def my_login(request):  # Displays side-by-side login/register page and processes login (replaces Flask's @app.route('/') login on Slide 32-33)
+def my_login(request):  # Displays side-by-side login/register page and processes login 
     if request.user.is_authenticated: 
         return redirect("home") 
 
@@ -76,8 +78,63 @@ def examples_page(request):
 # Page 4: File Repositories
 @login_required(login_url="my-login")
 def repositories_page(request):
-    return render(request, 'hub_app/repositories.html')
+    if request.method == "POST":
+        form_type = request.POST.get("form_type")
 
+        if form_type == "create_folder":
+            new_folder_name = request.POST.get("folder_name", "").strip()
+            if new_folder_name:
+                Folder.objects.create(user=request.user, name=new_folder_name)
+                messages.success(request, f'Folder "{new_folder_name}" created!')
+            else:
+                messages.error(request, "Please enter a folder name.")
+            return redirect("repositories")
+
+        elif form_type == "upload_file":
+            selected_folder_id = request.POST.get("folder_id")
+            uploaded_code_file = request.FILES.get("code_file")
+
+            if selected_folder_id and uploaded_code_file:
+                chosen_folder = get_object_or_404(Folder, id=selected_folder_id, user=request.user)
+                CodeFile.objects.create(
+                    folder=chosen_folder,
+                    file_name=uploaded_code_file.name,
+                    code_file=uploaded_code_file
+                )
+                messages.success(request, f'Uploaded "{uploaded_code_file.name}" to {chosen_folder.name}!')
+
+            else:
+                messages.error(request, "Please select a folder and choose a file to upload.")
+            return redirect("repositories")
+        
+        elif form_type == "rename_folder":
+            selected_folder_id = request.POST.get("folder_id")
+            updated_folder_name = request.POST.get("new_folder_name", "").strip()
+            if selected_folder_id and updated_folder_name:
+                chosen_folder = get_object_or_404(Folder, id=selected_folder_id, user=request.user)
+                chosen_folder.name = updated_folder_name
+                chosen_folder.save()
+                messages.success(request, f'Folder renamed to "{updated_folder_name}"!')
+            else:
+                messages.error(request, "Please enter a new folder name.")
+            return redirect("repositories")
+
+        elif form_type == "delete_folder":
+            selected_folder_id = request.POST.get("folder_id")
+            if selected_folder_id:
+                chosen_folder = get_object_or_404(Folder, id=selected_folder_id, user=request.user)
+                deleted_name = chosen_folder.name
+                chosen_folder.delete()
+                messages.success(request, f'Folder "{deleted_name}" deleted.')
+            return redirect("repositories")
+
+    all_folders = Folder.objects.filter(user=request.user).order_by("name")
+    all_files = CodeFile.objects.filter(folder__user=request.user)
+    context = {
+        "folders": all_folders,
+        "files": all_files,
+    }
+    return render(request, "hub_app/repositories.html", context)
 
 @login_required(login_url="my-login")
 def folder_detail(request, folder_id):
