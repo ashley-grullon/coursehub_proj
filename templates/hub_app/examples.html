@@ -1,0 +1,138 @@
+{% extends 'hub_app/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="examples-header">
+    <div>
+        <h1>Lesson 5 &amp; HW 5: CSS Image &amp; Hover Examples</h1>
+        <p>Hover over each card to preview CSS filters, 2D transforms, slide-down text overlays, and layered depth effects.</p>
+    </div>
+
+    <button type="button" id="contrast-toggle" class="btn-contrast" aria-pressed="false">
+        Toggle High Contrast
+    </button>
+</section>
+
+<section class="examples-grid">
+
+    <!-- img 1: CSS Filters (blur + grayscale) -->
+    <article class="example-card">
+        <div class="effect-box filter-box">
+            <img src="{% static 'images/cat.png' %}" alt="Cat photo demonstrating CSS blur and grayscale filters">
+        </div>
+        <div class="card-info">
+            <h3>1. CSS Filters (Blur &amp; Grayscale)</h3>
+            <p>Starts with <code>filter: blur(4px) grayscale(1)</code> and clears smoothly on <code>:hover</code>.</p>
+            <button type="button" class="btn-code">View Code</button>
+            <pre class="code-box hidden"><code>.filter-box img {
+    filter: blur(4px) grayscale(1);
+}
+.filter-box:hover img {
+    filter: blur(0) grayscale(0);
+}</code></pre>
+        </div>
+    </article>
+
+<!-- img 2: 2D Scale & Rotate -->
+    <article class="example-card">
+        <div class="effect-box scale-rotate-box">
+            <img src="{% static 'images/dog.png' %}" alt="Dog photo demonstrating CSS scale and rotate">
+        </div>
+        <div class="card-info">
+            <h3>2. 2D Transform: Scale &amp; Rotate</h3>
+            <p>Applies <code>transform: scale(1.20) rotate(180deg)</code> on hover inside <code>overflow: hidden</code>.</p>
+            <button type="button" class="btn-code">View Code</button>
+            <pre class="code-box hidden"><code>.effect-box {
+    overflow: hidden;
+}
+.scale-rotate-box:hover img {
+    transform: scale(1.20) rotate(180deg);
+}</code></pre>
+        </div>
+    </article>
+
+    <!-- img 3: 2D Skew -->
+    <article class="example-card">
+        <div class="effect-box skew-box">
+            <img src="{% static 'images/lion.png' %}" alt="Lion photo demonstrating CSS skew transform">
+        </div>
+        <div class="card-info">
+            <h3>3. 2D Transform: Skew</h3>
+            <p>Applies <code>transform: skewX(-15deg) scale(1.20)</code> when hovered.</p>
+            <button type="button" class="btn-code">View Code</button>
+            <pre class="code-box hidden"><code>.skew-box:hover img {
+    transform: skewX(-15deg) scale(1.20);
+}</code></pre>
+        </div>
+    </article>
+
+    <!-- img 4: Slide-Down Text Overlay -->
+    <article class="example-card">
+        <div class="effect-box overlay-box">
+            <img src="{% static 'images/wolf.png' %}" alt="Wolf photo demonstrating slide-down hover overlay">
+            <div class="content slide-down">
+                <h4>Gray Wolf</h4>
+                <p>Revealed via <code>translateY(0)</code> and <code>opacity: 1</code> on hover.</p>
+            </div>
+        </div>
+        <div class="card-info">
+            <h3>4. Text Slide-Down Overlay</h3>
+            <p>Uses <code>position: absolute</code>, <code>transform: translateY(-100%)</code>, and <code>opacity</code>.</p>
+            <button type="button" class="btn-code">View Code</button>
+            <pre class="code-box hidden"><code>.overlay-box .content.slide-down {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateY(-100%);
+    opacity: 0;
+}
+.overlay-box:hover .content.slide-down {
+    transform: translateY(0);
+    opacity: 1;
+}</code></pre>
+        </div>
+    </article>
+
+    <!-- img 5: Multi-Layer Depth Parallax -->
+    <article class="example-card">
+        <div class="effect-box depth-box">
+            <img src="{% static 'images/bg.jpg' %}" alt="Sky background layer" class="depth-bg">
+            <img src="{% static 'images/moon.png' %}" alt="Moon layer" class="depth-moon">
+            <img src="{% static 'images/mountain.png' %}" alt="Mountain foreground layer" class="depth-mountain">
+        </div>
+        <div class="card-info">
+            <h3>5. Layered Depth Parallax</h3>
+            <p>Background, moon, and mountain layers shift at separate speeds on hover to create depth.</p>
+            <button type="button" class="btn-code">View Code</button>
+            <pre class="code-box hidden"><code>.depth-bg { z-index: 1; }
+.depth-moon { z-index: 2; }
+.depth-mountain { z-index: 3; }
+
+.depth-box:hover .depth-mountain {
+    transform: translateY(8px) scale(1.1);
+}</code></pre>
+        </div>
+    </article>
+
+    <!-- img 6: Foreground Perspective Depth -->
+    <article class="example-card">
+        <div class="effect-box road-depth-box">
+            <img src="{% static 'images/bg.jpg' %}" alt="Sky background layer" class="depth-bg">
+            <img src="{% static 'images/road.png' %}" alt="Road foreground layer" class="depth-road">
+        </div>
+        <div class="card-info">
+            <h3>6. Foreground Perspective Depth</h3>
+            <p>Combines static background with a zooming foreground layer using <code>z-index</code> and <code>scale()</code>.</p>
+            <button type="button" class="btn-code">View Code</button>
+            <pre class="code-box hidden"><code>.depth-bg { z-index: 1; }
+.depth-road { z-index: 2; }
+
+.road-depth-box:hover .depth-road {
+    transform: scale(1.14) translateY(6px);
+}</code></pre>
+        </div>
+    </article>
+
+</section>
+{% endblock %}
+
