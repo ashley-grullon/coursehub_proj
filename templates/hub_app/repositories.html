@@ -1,0 +1,102 @@
+{% extends 'hub_app/base.html' %}
+
+{% block content %}
+<section class="examples-header">
+    <div>
+        <h1>File Repositories</h1>
+        <p>Upload your class files here.</p>
+    </div>
+</section>
+
+<!-- Two Side-by-Side Forms: Create Folder & Upload Code File -->
+<section class="two-box-row">
+    <div class="white-box">
+        <h2>Create New Folder</h2>
+        <form method="POST" action="{% url 'repositories' %}">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="create_folder">
+            <div class="field">
+                <label for="folder_name">Folder Name</label>
+                <input type="text" id="folder_name" name="folder_name" placeholder="e.g. Week 10 Django" required>
+            </div>
+            <button type="submit" class="btn-primary">Create Folder</button>
+        </form>
+    </div>
+
+    <div class="white-box">
+        <h2>Upload Code File</h2>
+        <form method="POST" action="{% url 'repositories' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="upload_file">
+            <div class="field">
+                <label for="folder_id">Select Folder</label>
+                <select id="folder_id" name="folder_id" required>
+                    <option value="">-- Choose a folder --</option>
+                    {% for folder in folders %}
+                        <option value="{{ folder.id }}">{{ folder.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="field">
+                <label for="code_file">Choose File</label>
+                <input type="file" id="code_file" name="code_file" required>
+            </div>
+            <button type="submit" class="btn-primary">Upload File</button>
+        </form>
+    </div>
+</section>
+
+<!-- User's Expandable Folders & Downloadable Files -->
+<section class="folders-section">
+    <h2>My Folders ({{ folders|length }})</h2>
+
+    {% if folders %}
+        {% for folder in folders %}
+            <div class="folder-item">
+                <button type="button" class="open-folder-btn">
+                    <span>{{ folder.name }}</span>
+                    <span class="plus-sign">+</span>
+                </button>
+
+                <div class="folder-files-box hidden">
+                        <div class="folder-actions">
+                            <form method="POST" action="{% url 'repositories' %}" class="rename-folder-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="form_type" value="rename_folder">
+                                <input type="hidden" name="folder_id" value="{{ folder.id }}">
+                                <input type="text" name="new_folder_name" placeholder="Rename folder..." required>
+                                <button type="submit" class="btn-primary">Rename</button>
+                            </form>
+
+                            <form method="POST" action="{% url 'repositories' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="form_type" value="delete_folder">
+                                <input type="hidden" name="folder_id" value="{{ folder.id }}">
+                                <button type="submit" class="btn-delete">Delete Folder</button>
+                            </form>
+                        </div>
+
+   
+                    <ul class="file-list">
+                        {% for file in files %}
+                            {% if file.folder == folder %}
+                                <li class="file-row">
+                    <span>{{ file.file_name }}</span>
+                        <a href="{{ file.code_file.url }}" class="btn-primary" download>Download</a>
+                                </li>
+
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="white-box">
+            <p>You don't have any folders yet. Use <strong>Create New Folder</strong> above to get started.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
+
