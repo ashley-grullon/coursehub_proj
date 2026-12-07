@@ -1,38 +1,36 @@
+{% extends 'hub_app/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Class Topics</title>
-    <link rel="stylesheet" href="{% static 'css/ashley.css' %}">
-</head>
-<body>
 
-    <h1>Class Topics</h1>
-
-    <a href="{% url 'home' %}">Back to Home</a>
-
-    <h2>Upload Weekly Slides</h2>
-
-    <form method="POST" enctype="multipart/form-data">
-        {% csrf_token %}
-
-        {{ form.as_p }}
-
-        <button type="submit">Upload PDF</button>
-    </form>
-
-    <h2>My Uploaded Slides</h2>
-
-    {% for topic in topics %}
+{% block content %}
+<div class="ashley-page">
+    <div class="examples-header">
         <div>
-            <h3>Week {{ topic.week_number }}: {{ topic.title }}</h3>
-            <a href="{% url 'topic_detail' topic.week_number %}">
-                View PDF
-            </a>
+            <h1>Class Topics</h1>
+            <p>Upload and view your weekly lecture slides.</p>
         </div>
-    {% empty %}
-        <p>You haven't uploaded any slides yet.</p>
-    {% endfor %}
+    </div>
 
-</body>
-</html>
+    <div class="two-box-row">
+        <div class="white-box">
+            <h2 style="margin-top: 0;">Upload Weekly Slides</h2>
+            <form method="POST" enctype="multipart/form-data" class="ashley-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn-primary">Upload PDF</button>
+            </form>
+        </div>
+
+        <div class="white-box">
+            <h2 style="margin-top: 0;">My Uploaded Slides</h2>
+            {% for topic in topics %}
+                <div class="file-row">
+                    <span><strong>Week {{ topic.week_number }}:</strong> {{ topic.title }}</span>
+                    <a href="{% url 'topic_detail' topic.week_number %}" class="btn-primary" target="_blank">View PDF</a>
+                </div>
+            {% empty %}
+                <p>You haven't uploaded any slides yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

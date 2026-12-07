@@ -1,56 +1,45 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f0f2f5;
-    color: #1a202c;
-    margin: 30px;
+.ashley-page h1 {
+    color: #102542;
+    margin-bottom: 6px;
 }
 
-h1 {
-    background-color: #102542;
-    color: white;
-    padding: 20px;
+.ashley-page h2 {
+    color: #102542;
+    margin-top: 24px;
+    margin-bottom: 12px;
 }
 
-nav {
-    background-color: white;
-    padding: 15px;
-}
-
-a {
+.ashley-page a {
     color: #102542;
 }
 
-h2 {
-    margin-top: 30px;
-}
-
-li {
+.ashley-page li {
     margin-bottom: 10px;
 }
-
-
 
 progress {
     width: 100%;
     height: 25px;
+    margin-bottom: 8px;
 }
 
-table {
+.ashley-page table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 20px;
-    background-color: white;
+    margin-top: 16px;
+    background-color: #ffffff;
 }
 
-th, td {
-    border: 1px solid #cccccc;
+.ashley-page th,
+.ashley-page td {
+    border: 1px solid #cbd5e0;
     padding: 10px;
     text-align: left;
 }
 
-th {
+.ashley-page th {
     background-color: #102542;
-    color: white;
+    color: #ffffff;
 }
 
 .tech-grid {
@@ -60,10 +49,17 @@ th {
 }
 
 .tech-card {
-    background-color: white;
-    border: 1px solid #cccccc;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e0;
     padding: 20px;
     text-align: center;
+}
+
+.tech-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 10px;
 }
 
 .tech-card p {
@@ -76,6 +72,31 @@ th {
     opacity: 1;
 }
 
+.ashley-form p {
+    margin-bottom: 12px;
+}
+
+.ashley-form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.ashley-form input[type="text"],
+.ashley-form input[type="number"],
+.ashley-form select {
+    width: 100%;
+    max-width: 420px;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e0;
+    font-size: 14px;
+}
+
+.ashley-form .btn-primary {
+    width: auto;
+    padding: 8px 18px;
+}
+
 @media (max-width: 768px) {
     .tech-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -86,10 +107,4 @@ th {
     .tech-grid {
         grid-template-columns: 1fr;
     }
-}
-
-.tech-card img {
-    width: 80px;
-    height: 80px;
-    object-fit: contain;
 }

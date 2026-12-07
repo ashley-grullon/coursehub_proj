@@ -1,96 +1,82 @@
+{% extends 'hub_app/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html>
-<head>
-    <title>CSC 226 Course Hub</title>
-    <link rel="stylesheet" type="text/css" href="{% static 'css/ashley.css' %}">
-</head>
-<body>
 
-    <h1>CSC 226 Course Hub</h1>
-
-    <p>Welcome, {{ request.user.username }}!</p>
-
-    <nav>
-        <a href="{% url 'home' %}">Home</a> |
-        <a href="{% url 'topics' %}">Class Topics</a> |
-        <a href="{% url 'examples' %}">Class Examples</a> |
-        <a href="{% url 'repositories' %}">File Repositories</a> |
-        <a href="{% url 'assignments' %}">Assignments</a> |
-        <a href="{% url 'user-logout' %}">Logout</a>
-    </nav>
-
-    <h2>My Class Progress</h2>
-    <progress value="{{ uploaded_weeks }}" max="14"></progress>
-    <p>{{ uploaded_weeks }} out of 14 weeks uploaded</p>
+{% block content %}
+<div class="ashley-page">
+    <div class="white-box" style="margin-bottom: 24px;">
+        <h2 style="margin-top: 0;">My Class Progress</h2>
+        <progress value="{{ uploaded_weeks }}" max="14"></progress>
+        <p>{{ uploaded_weeks }} out of 14 weeks uploaded</p>
+    </div>
 
     <h2>What We Learned</h2>
     <div class="tech-grid">
+        <div class="tech-card">
+            <img src="{% static 'images/html.png' %}" alt="HTML5 logo" width="80">
+            <h3><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">HTML</a></h3>
+            <p>Creates the content and structure of a webpage.</p>
+        </div>
 
-    <div class="tech-card">
-        <img src="{% static 'images/html.png' %}" alt="HTML5 logo" width="80">
-        <h3><a href="https://developer.mozilla.org/en-US/docs/Web/HTML">HTML</a></h3>
-        <p>Creates the content and structure of a webpage.</p>
+        <div class="tech-card">
+            <img src="{% static 'images/css.svg' %}" alt="CSS logo" width="80">
+            <h3><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">CSS</a></h3>
+            <p>Controls colors, spacing, and page layout.</p>
+        </div>
+
+        <div class="tech-card">
+            <img src="{% static 'images/javascript.svg' %}" alt="JavaScript logo" width="80">
+            <h3><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">JavaScript</a></h3>
+            <p>Adds interactive behavior to a webpage.</p>
+        </div>
+
+        <div class="tech-card">
+            <img src="{% static 'images/github.png' %}" alt="GitHub logo" width="80">
+            <h3><a href="https://docs.github.com/" target="_blank">GitHub</a></h3>
+            <p>Stores code and helps people work together.</p>
+        </div>
+
+        <div class="tech-card">
+            <img src="{% static 'images/python.png' %}" alt="Python logo" width="80">
+            <h3><a href="https://docs.python.org/3/" target="_blank">Python</a></h3>
+            <p>Runs calculations and other application logic.</p>
+        </div>
+
+        <div class="tech-card">
+            <img src="{% static 'images/mysql.svg' %}" alt="MySQL logo" width="80">
+            <h3><a href="https://dev.mysql.com/doc/" target="_blank">SQL</a></h3>
+            <p>Retrieves and changes information in a database.</p>
+        </div>
+
+        <div class="tech-card">
+            <img src="{% static 'images/django.png' %}" alt="Django logo" width="80">
+            <h3><a href="https://docs.djangoproject.com/" target="_blank">Django</a></h3>
+            <p>Connects Python, webpages, and a database.</p>
+        </div>
+
+        <div class="tech-card">
+            <img src="{% static 'images/flask.svg' %}" alt="Flask logo" width="80">
+            <h3><a href="https://flask.palletsprojects.com/" target="_blank">Flask</a></h3>
+            <p>A lightweight framework for Python websites.</p>
+        </div>
     </div>
 
-    <div class="tech-card">
-        <img src="{% static 'images/css.svg' %}" alt="CSS logo" width="80">
-        <h3><a href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS</a></h3>
-        <p>Controls colors, spacing, and page layout.</p>
-    </div>
+    <div class="two-box-row" style="margin-top: 28px;">
+        <div class="white-box">
+            <h2 style="margin-top: 0;">Staten Island Weather</h2>
+            <p style="font-size: 1.2rem; font-weight: bold; margin-bottom: 6px;">{{ weather }}</p>
+            <p>Weather data from <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a>.</p>
+        </div>
 
-    <div class="tech-card">
-        <img src="{% static 'images/javascript.svg' %}" alt="JavaScript logo" width="80">
-        <h3><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">JavaScript</a></h3>
-        <p>Adds interactive behavior to a webpage.</p>
+        <div class="white-box">
+            <h2 style="margin-top: 0;">My Current Weighted Grade</h2>
+            {% if overall_grade != None %}
+                <p style="font-size: 1.2rem; font-weight: bold; margin-bottom: 6px;">{{ overall_grade }}%</p>
+            {% else %}
+                <p style="margin-bottom: 6px;">No grades entered yet.</p>
+            {% endif %}
+            <p style="margin-bottom: 10px;">Only categories with saved grades are included.</p>
+            <a href="{% url 'assignments' %}">Manage My Grades</a>
+        </div>
     </div>
-
-    <div class="tech-card">
-        <img src="{% static 'images/github.png' %}" alt="GitHub logo" width="80">
-        <h3><a href="https://docs.github.com/">GitHub</a></h3>
-        <p>Stores code and helps people work together.</p>
-    </div>
-
-    <div class="tech-card">
-        <img src="{% static 'images/python.png' %}" alt="Python logo" width="80">
-        <h3><a href="https://docs.python.org/3/">Python</a></h3>
-        <p>Runs calculations and other application logic.</p>
-    </div>
-
-    <div class="tech-card">
-        <img src="{% static 'images/mysql.svg' %}" alt="MySQL logo" width="80">
-        <h3><a href="https://dev.mysql.com/doc/">SQL</a></h3>
-        <p>Retrieves and changes information in a database.</p>
-    </div>
-
-    <div class="tech-card">
-        <img src="{% static 'images/django.png' %}" alt="Django logo" width="80">
-        <h3><a href="https://docs.djangoproject.com/">Django</a></h3>
-        <p>Connects Python, webpages, and a database.</p>
-    </div>
-
-    <div class="tech-card">
-        <img src="{% static 'images/flask.svg' %}" alt="Flask logo" width="80">
-        <h3><a href="https://flask.palletsprojects.com/">Flask</a></h3>
-        <p>A lightweight framework for Python websites.</p>
-    </div>
-
 </div>
-
-    <h2>Staten Island Weather</h2>
-    <p>{{ weather }}</p>
-<p>Weather data from <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
-
-<h2>My Current Weighted Grade</h2>
-
-{% if overall_grade != None %}
-    <p>{{ overall_grade }}%</p>
-{% else %}
-    <p>No grades entered yet.</p>
-{% endif %}
-
-<p>Only categories with saved grades are included.</p>
-<a href="{% url 'assignments' %}">Manage My Grades</a>
-
-</body>
-</html>
+{% endblock %}
