@@ -1,17 +1,14 @@
-{% load static %} <!-- Loads Django's static file tag so {% static '...' %} works below -->
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSC 226 Course Hub - Login</title>
-    <!-- Replaces Flask's url_for('static', filename='favicon.svg') from layout.html -->
     <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
-    <!-- Replaces Flask's url_for('static', filename='style.css') -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-   
     <header class="navbar">
         <div class="hub-title">CSC 226 Course Hub</div>
     </header>
@@ -22,7 +19,6 @@
             <p>Login to your student account or register as a new student to continue.</p>
         </section>
 
-        
         {% if messages %}
             <div class="messages-box">
                 {% for message in messages %}
@@ -36,9 +32,8 @@
             </div>
         {% endif %}
 
-        <!--  Both forms side-by-side on one page -->
         <section class="auth-cards">
-            <!-- LEFT CARD: User Login -->
+            <!-- User Login -->
             <div class="auth-card">
                 <div class="auth-card-top">
                     <span class="auth-icon">
@@ -47,9 +42,8 @@
                     <h2>User Login</h2>
                 </div>
 
-                <!-- Submits POST request to 'my-login' route with CSRF protection -->
                 <form method="POST" action="{% url 'my-login' %}">
-                    {% csrf_token %} 
+                    {% csrf_token %}
 
                     <div class="field">
                         <label for="login-username">Username</label>
@@ -64,7 +58,6 @@
                         <div class="input-wrap">
                             <svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#lock"></use></svg>
                             <input type="password" name="password" id="login-password" class="password-input" placeholder="Enter your password" required>
-                            <!-- Password eye-toggle button controlled by script.js -->
                             <button type="button" class="password-toggle" aria-controls="login-password" aria-label="Show password" aria-pressed="false" hidden>
                                 <svg class="icon icon-show" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#eye"></use></svg>
                                 <svg class="icon icon-hide" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#eye-off"></use></svg>
@@ -76,7 +69,7 @@
                 </form>
             </div>
 
-            <!-- RIGHT CARD: New Student Registration  -->
+            <!-- New Student Registration -->
             <div class="auth-card">
                 <div class="auth-card-top">
                     <span class="auth-icon">
@@ -85,7 +78,6 @@
                     <h2>New Student Registration</h2>
                 </div>
 
-                <!-- [STANDARD DJANGO] Submits POST request to 'register' route with CSRF protection -->
                 <form method="POST" action="{% url 'register' %}">
                     {% csrf_token %}
 
@@ -93,7 +85,6 @@
                         <label for="reg-username">Username</label>
                         <div class="input-wrap">
                             <svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#user"></use></svg>
-                            
                             <input type="text" name="username" id="reg-username" placeholder="Choose a username" minlength="3" maxlength="20" pattern="[A-Za-z0-9]+" required>
                         </div>
                         <p class="field-hint">3 to 20 letters and numbers.</p>
@@ -112,7 +103,6 @@
                         <div class="input-wrap">
                             <svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#lock"></use></svg>
                             <input type="password" name="password" id="reg-password" class="password-input" placeholder="Create a password" minlength="8" maxlength="128" required>
-                            <!-- [FROM PROF. TOOKER] Password eye-toggle button controlled by script.js -->
                             <button type="button" class="password-toggle" aria-controls="reg-password" aria-label="Show password" aria-pressed="false" hidden>
                                 <svg class="icon icon-show" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#eye"></use></svg>
                                 <svg class="icon icon-hide" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#eye-off"></use></svg>
@@ -127,8 +117,8 @@
         </section>
     </main>
 
-    <!-- [CONVERTED FROM FLASK] Loads our JS file for the password show/hide toggle -->
     <script src="{% static 'js/script.js' %}"></script>
 </body>
 </html>
+
 

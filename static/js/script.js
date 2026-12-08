@@ -1,17 +1,17 @@
-// Password visibility toggle 
-document.querySelectorAll('.password-toggle').forEach(function (button) { //  Finds all .password-toggle buttons on the page
-    const input = document.getElementById(button.getAttribute('aria-controls')); //  Links each button to its matching password <input> by ID
-    if (!input) return; // Safety check in case the input isn't found
-    button.hidden = false; //  Unhides the eye button once JavaScript loads
+// Password visibility toggle
+document.querySelectorAll('.password-toggle').forEach(function (button) {
+    const input = document.getElementById(button.getAttribute('aria-controls'));
+    if (!input) return;
+    button.hidden = false;
 
-    button.addEventListener('click', function () { //Runs when the user clicks the eye button
-        const isVisible = input.type === 'text'; // Checks if the password is currently visible
-        input.type = isVisible ? 'password' : 'text'; // Switches input between hidden dots ('password') and plain text ('text')
-        button.setAttribute('aria-pressed', String(!isVisible)); // Updates aria-pressed so CSS swaps eye and eye-off icons
+    button.addEventListener('click', function () {
+        const isVisible = input.type === 'text';
+        input.type = isVisible ? 'password' : 'text';
+        button.setAttribute('aria-pressed', String(!isVisible));
     });
 });
 
-// High Contrast Toggle 
+// High Contrast Toggle
 const contrastBtn = document.querySelector('#contrast-toggle');
 if (contrastBtn) {
     contrastBtn.addEventListener('click', function () {
@@ -45,3 +45,4 @@ folderButtons.forEach(function (btn) {
         }
     });
 });
+

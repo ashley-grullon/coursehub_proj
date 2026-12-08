@@ -1,55 +1,54 @@
-from django.shortcuts import render, redirect, get_object_or_404  # Renders HTML templates and redirects routes 
-from django.contrib.auth.models import auth  # session login/logout manager 
-from django.contrib.auth import authenticate  # Verifies username + hashed password 
-from django.contrib.auth.decorators import login_required  # Blocks unauthenticated visitors 
-from django.contrib import messages  # alert banner system 
-from .forms import CreateUserForm, LoginForm  # Imports validation forms from forms.py
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.models import auth
+from django.contrib.auth import authenticate
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from .forms import CreateUserForm, LoginForm
 from .models import Folder, CodeFile
 
 
-
 # Page 0: Registration, Login, Logout & Profile
-def register(request):  # Does New Student Registration form submission 
-    if request.method == "POST":  # Checks if the registration form was submitted via POST
-        form = CreateUserForm(request.POST)  # connects username, email, and password to CreateUserForm
-        if form.is_valid():  #  Runs all validation for (3-20 alphanumeric username, unique email, 8+ password)
-            form.save()  # Hashes password and inserts new user into auth_user table 
-            messages.success(request, "You have successfully registered! You can now log in.")  
-            return redirect("my-login")  
-        else:  
-            for field_errors in form.errors.values():  # Loops through validation errors returned by CreateUserForm
-                for error in field_errors:  # Extracts the error string ("Username must be 3 to 20 letters and numbers!")
-                    messages.error(request, error)  # Sends red error banner to template 
-    return redirect("my-login")  # Keeps everything on a single side-by-side my-login.html page
+def register(request):
+    if request.method == "POST":
+        form = CreateUserForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "You have successfully registered! You can now log in.")
+            return redirect("my-login")
+        else:
+            for field_errors in form.errors.values():
+                for error in field_errors:
+                    messages.error(request, error)
+    return redirect("my-login")
 
 
-def my_login(request):  # Displays side-by-side login/register page and processes login 
-    if request.user.is_authenticated: 
-        return redirect("home") 
+def my_login(request):
+    if request.user.is_authenticated:
+        return redirect("home")
 
-    login_form = LoginForm()  #  Creates empty login form for GET requests
-    register_form = CreateUserForm()  # Creates empty registration form for GET requests
+    login_form = LoginForm()
+    register_form = CreateUserForm()
 
-    if request.method == "POST":  # Checks if the User Login form was submitted
-        login_form = LoginForm(request.POST)  # Reads submitted username and password
-        if login_form.is_valid():  # Confirms both fields were filled out
-            username = login_form.cleaned_data.get('username').strip()  
-            password = login_form.cleaned_data.get('password')  
-            user = authenticate(request, username=username, password=password)  # Checks database & hashed password 
-            if user is not None:  #True if username exists and password matches
-                auth.login(request, user)  # Starts logged-in session 
-                return redirect("home")  # Redirects to Page 1 
-            else:  
-                messages.error(request, "Incorrect username or password!")  
+    if request.method == "POST":
+        login_form = LoginForm(request.POST)
+        if login_form.is_valid():
+            username = login_form.cleaned_data.get('username').strip()
+            password = login_form.cleaned_data.get('password')
+            user = authenticate(request, username=username, password=password)
+            if user is not None:
+                auth.login(request, user)
+                return redirect("home")
+            else:
+                messages.error(request, "Incorrect username or password!")
 
-    context = {'loginform': login_form, 'registerform': register_form}  # Passes both forms to our side-by-side template
-    return render(request, 'hub_app/my-login.html', context)  # loads Page 0
+    context = {'loginform': login_form, 'registerform': register_form}
+    return render(request, 'hub_app/my-login.html', context)
 
 
-def user_logout(request):  # Logs user out and clears session 
-    auth.logout(request)  # Clears user session 
-    messages.success(request, "You have been logged out.")  
-    return redirect("my-login") 
+def user_logout(request):
+    auth.logout(request)
+    messages.success(request, "You have been logged out.")
+    return redirect("my-login")
 
 
 # Page 1: Home
@@ -102,11 +101,10 @@ def repositories_page(request):
                     code_file=uploaded_code_file
                 )
                 messages.success(request, f'Uploaded "{uploaded_code_file.name}" to {chosen_folder.name}!')
-
             else:
                 messages.error(request, "Please select a folder and choose a file to upload.")
             return redirect("repositories")
-        
+
         elif form_type == "rename_folder":
             selected_folder_id = request.POST.get("folder_id")
             updated_folder_name = request.POST.get("new_folder_name", "").strip()
@@ -136,6 +134,7 @@ def repositories_page(request):
     }
     return render(request, "hub_app/repositories.html", context)
 
+
 @login_required(login_url="my-login")
 def folder_detail(request, folder_id):
     return render(request, 'hub_app/folder_detail.html')
@@ -145,5 +144,7 @@ def folder_detail(request, folder_id):
 @login_required(login_url="my-login")
 def assignments_page(request):
     return render(request, 'hub_app/assignments.html')
+
+
 
 
