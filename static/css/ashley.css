@@ -9,9 +9,19 @@
     margin-bottom: 12px;
 }
 
-.ashley-page a {
+.ashley-page a:not(.btn-primary) {
     color: #102542;
 }
+
+.ashley-page a.btn-primary {
+    color: #ffffff;
+    width: auto;
+    padding: 6px 14px;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-block;
+}
+
 
 .ashley-page li {
     margin-bottom: 10px;
